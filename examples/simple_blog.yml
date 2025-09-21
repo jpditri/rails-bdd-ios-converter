@@ -1,0 +1,44 @@
+name: SimpleBlog
+description: A blogging platform with comments and categories
+
+entities:
+  - name: post
+    attributes:
+      title: string
+      content: text
+      published: boolean
+      published_at: datetime
+      views_count: integer
+
+  - name: comment
+    attributes:
+      content: text
+      author_name: string
+      author_email: string
+      approved: boolean
+
+  - name: category
+    attributes:
+      name: string
+      slug: string
+      description: text
+
+relationships:
+  - from: user
+    to: post
+    type: has_many
+
+  - from: post
+    to: comment
+    type: has_many
+
+  - from: post
+    to: category
+    type: belongs_to
+
+features:
+  - Rich text editor for posts
+  - Comment moderation
+  - SEO-friendly URLs
+  - RSS feed
+  - Search functionality

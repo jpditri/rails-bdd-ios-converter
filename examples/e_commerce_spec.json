@@ -1,0 +1,75 @@
+{
+  "name": "MyStore",
+  "description": "Complete e-commerce platform with inventory management",
+  "entities": [
+    {
+      "name": "product",
+      "attributes": {
+        "name": "string",
+        "description": "text",
+        "price": "decimal",
+        "quantity": "integer",
+        "sku": "string",
+        "category": "string",
+        "featured": "boolean"
+      }
+    },
+    {
+      "name": "order",
+      "attributes": {
+        "order_number": "string",
+        "total": "decimal",
+        "status": "string",
+        "shipping_address": "text",
+        "billing_address": "text",
+        "notes": "text"
+      }
+    },
+    {
+      "name": "order_item",
+      "attributes": {
+        "quantity": "integer",
+        "price": "decimal",
+        "subtotal": "decimal"
+      }
+    },
+    {
+      "name": "customer",
+      "attributes": {
+        "first_name": "string",
+        "last_name": "string",
+        "email": "string",
+        "phone": "string",
+        "address": "text"
+      }
+    },
+    {
+      "name": "inventory",
+      "attributes": {
+        "location": "string",
+        "quantity": "integer",
+        "reorder_point": "integer",
+        "last_restocked": "datetime"
+      }
+    }
+  ],
+  "relationships": [
+    { "from": "order", "to": "customer", "type": "belongs_to" },
+    { "from": "order", "to": "order_item", "type": "has_many" },
+    { "from": "order_item", "to": "product", "type": "belongs_to" },
+    { "from": "product", "to": "inventory", "type": "has_many" },
+    { "from": "customer", "to": "order", "type": "has_many" }
+  ],
+  "business_rules": [
+    "Customers must be authenticated to place orders",
+    "Inventory levels update automatically with orders",
+    "Send email notifications for order status changes",
+    "Apply discounts based on customer loyalty",
+    "Track shipping and delivery status"
+  ],
+  "api": {
+    "enabled": true,
+    "version": "v1",
+    "authentication": "jwt"
+  }
+}

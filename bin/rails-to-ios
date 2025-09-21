@@ -1,0 +1,47 @@
+#!/usr/bin/env ruby
+
+require 'optparse'
+require_relative '../lib/rails_bdd_converter'
+
+options = {}
+OptionParser.new do |opts|
+  opts.banner = "Usage: rails-to-ios [options]"
+
+  opts.on("-i", "--input INPUT", "Rails input (metadata file, project path, or description)") do |i|
+    options[:input] = i
+  end
+
+  opts.on("-o", "--output PATH", "Output directory for iOS app") do |o|
+    options[:output] = o
+  end
+
+  opts.on("-v", "--version", "Show version") do
+    puts "Rails to iOS Converter v#{RailsBddConverter::VERSION}"
+    exit
+  end
+
+  opts.on("-h", "--help", "Show this help") do
+    puts opts
+    puts "\nExamples:"
+    puts "  rails-to-ios -i ./rails_app/rails_bdd_metadata.json -o ./ios_app"
+    puts "  rails-to-ios -i ./rails_app -o ./MyIOSApp"
+    exit
+  end
+end.parse!
+
+if options[:input]
+  begin
+    puts "📱 Rails to iOS Converter v#{RailsBddConverter::VERSION}"
+    puts "=" * 60
+    RailsBddConverter.convert_to_ios(options[:input], output_path: options[:output])
+    puts "\n✅ iOS application generated successfully!"
+    puts "📁 Location: #{options[:output] || './ios_app'}"
+  rescue => e
+    puts "❌ Error: #{e.message}"
+    exit 1
+  end
+else
+  puts "Rails to iOS Converter v#{RailsBddConverter::VERSION}"
+  puts "Use -h for help"
+  exit 1
+end

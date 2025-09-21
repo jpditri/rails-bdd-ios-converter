@@ -1,0 +1,53 @@
+#!/usr/bin/env ruby
+
+require 'optparse'
+require_relative '../lib/rails_bdd_converter'
+
+options = {}
+OptionParser.new do |opts|
+  opts.banner = "Usage: rails-bdd-fullstack [options]"
+
+  opts.on("-s", "--spec SPEC", "Specification (JSON/YAML file or string description)") do |s|
+    options[:spec] = s
+  end
+
+  opts.on("-r", "--rails PATH", "Output directory for Rails app") do |r|
+    options[:rails] = r
+  end
+
+  opts.on("-i", "--ios PATH", "Output directory for iOS app") do |i|
+    options[:ios] = i
+  end
+
+  opts.on("-v", "--version", "Show version") do
+    puts "Rails BDD Full Stack Generator v#{RailsBddConverter::VERSION}"
+    exit
+  end
+
+  opts.on("-h", "--help", "Show this help") do
+    puts opts
+    puts "\nExamples:"
+    puts "  rails-bdd-fullstack -s 'Task management app' -r ./rails_app -i ./ios_app"
+    puts "  rails-bdd-fullstack -s spec.yaml"
+    exit
+  end
+end.parse!
+
+if options[:spec]
+  begin
+    puts "🚀 Rails BDD Full Stack Generator v#{RailsBddConverter::VERSION}"
+    puts "=" * 60
+    RailsBddConverter.generate_full_stack(
+      options[:spec],
+      rails_path: options[:rails],
+      ios_path: options[:ios]
+    )
+  rescue => e
+    puts "❌ Error: #{e.message}"
+    exit 1
+  end
+else
+  puts "Rails BDD Full Stack Generator v#{RailsBddConverter::VERSION}"
+  puts "Use -h for help"
+  exit 1
+end
